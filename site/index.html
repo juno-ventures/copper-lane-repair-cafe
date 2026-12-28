@@ -7,6 +7,7 @@
     <title>Copper Lane Repair Cafe · Copper Lane</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="repair-cafe.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
     <script type="module" src="js/job-matcher-panel.js"></script>
@@ -19,7 +20,7 @@
         <a href="#federation">Fix it</a>
         <a href="#tools">Benches</a>
         <a href="#availability">Book</a>
-        <a href="#manage">Manage loan</a>
+        <a href="#manage">Manage booking</a>
         <a href="policies.html">Policies</a>
         <a href="#assistant">Ask us</a>
       </nav>
@@ -33,7 +34,7 @@
           When the repair needs a tool you do not own, this page asks
           <a id="library-peer-link" href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a>
           which tool fits and whether it is free.</p>
-        <p id="demo-note" class="note">Demo site: loans are simulated and kept in this page until you refresh it.
+        <p id="demo-note" class="note">Demo site: bench bookings are simulated and kept in this page until you refresh it.
           Nothing is reserved or charged.</p>
       </section>
 
@@ -146,17 +147,17 @@
                 </select>
               </div>
             </div>
-            <p class="note">Loans that include a Saturday are at least 2 days.</p>
+            <p class="note">Bookings that include a Saturday are at least 2 days.</p>
             <button type="submit">Search tools</button>
           </form>
           <ul id="search-results" class="results"></ul>
         </section>
 
         <section id="loan" class="panel" aria-labelledby="loan-heading">
-          <h2 id="loan-heading">Book your loan</h2>
+          <h2 id="loan-heading">Book your repair bench</h2>
           <form id="loan-form" novalidate>
             <fieldset id="loan-fields">
-              <legend>Your loan</legend>
+              <legend>Your booking</legend>
               <label for="book-roomId">Tool</label>
               <select id="book-roomId" required>
                 <option value="">Choose a tool</option>
@@ -209,17 +210,17 @@
               <textarea id="book-requests" rows="3" maxlength="500"
                 placeholder="Need the safety kit, or a first-time briefing..."></textarea>
             </fieldset>
-            <p id="payment-note" class="note">Nothing to pay now. You pay at the library counter when you arrive, by card or cash.
+            <p id="payment-note" class="note">Nothing to pay now. You pay at the cafe desk when you arrive, by card or cash.
               We don't take payment online.</p>
-            <button type="submit">Confirm loan</button>
+            <button type="submit">Confirm booking</button>
           </form>
           <div id="confirmation" class="confirmation" tabindex="-1" hidden></div>
         </section>
       </div>
 
       <section id="manage" aria-labelledby="manage-heading">
-        <h2 id="manage-heading">Manage my loan</h2>
-        <p>Enter your confirmation code and the last name on the loan to see your loan or cancel it.</p>
+        <h2 id="manage-heading">Manage my booking</h2>
+        <p>Enter your confirmation code and the last name on the booking to see your booking or cancel it.</p>
         <form id="manage-form" class="field-row" novalidate>
           <div class="field">
             <label for="manage-code">Confirmation code</label>
@@ -230,20 +231,20 @@
             <input id="manage-lastName" autocomplete="family-name" maxlength="60" required>
           </div>
           <div class="field">
-            <button type="submit">Find loan</button>
+            <button type="submit">Find booking</button>
           </div>
         </form>
         <div id="manage-result" class="manage-result" tabindex="-1"></div>
-        <p id="changes-note" class="note">Loans can't be changed online. To change your dates or tool, cancel and book again,
+        <p id="changes-note" class="note">Bookings can't be changed online. To change your dates or bench, cancel and book again,
           or call us on 555-0147. Please read the <a href="policies.html#cancellation">cancellation policy</a> first.</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask Copper Lane Repair Cafe</h2>
-        <p>Our assistant can check free tools and prices, answer questions about the tools and library policies,
-          and book or cancel a loan for you.</p>
+        <p>Our assistant can check free tools and prices, answer questions about the repair benches and cafe policies,
+          and book or cancel a bench for you.</p>
         <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message loans, the assistant could not load. You can still use the page directly.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-tools">
@@ -272,8 +273,8 @@
     </main>
     <footer>
       <p id="contact">Copper Lane Repair Cafe · 12 Copper Lane, Copper Lane · 555-0162 ·
-        <a href="mailto:hello@example.com">hello@example.com</a></p>
-      <p id="phone-hours"><a href="policies.html">Library policies</a> · Phone lines open 8 am to 9 pm</p>
+        <a href="mailto:hello@copperlane.example">hello@copperlane.example</a></p>
+      <p id="phone-hours"><a href="policies.html">Cafe policies</a> · Phone lines open 8 am to 9 pm</p>
       <p><a href="https://juno-ventures.github.io/copper-lane-agentic-web/inspector.html">Agentic Bridge Inspector</a> · <a href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a></p>
     </footer>
   </body>

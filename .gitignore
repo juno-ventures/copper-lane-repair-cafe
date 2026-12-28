@@ -1,0 +1,4 @@
+# Local scratch scripts, not part of the published site
+edit_*.py
+wire_partner.py
+.DS_Store
