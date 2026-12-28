@@ -86,7 +86,7 @@ function renderLibraryAnswer(match, state) {
     if (bits.length) card.append(el("p", { class: "fed-avail" }, bits.join(" | ")));
     box.append(card);
   }
-  if (state?.today) box.append(el("p", { class: "fed-meta" }, "Library date today: " + state.today));
+  if (state?.today) box.append(el("p", { class: "fed-meta" }, "Library date today: " + (state.today.day || state.today.date || state.today)));
   const link = el("a", { href: config.peerPage, target: "_blank", rel: "noopener" }, "Open Copper Lane Tool Library to book it");
   box.append(link);
 }
