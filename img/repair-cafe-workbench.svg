@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="wb-t">
+  <title id="wb-t">Repair cafe workbench with a lamp, a mended radio and hand tools</title>
+  <rect width="400" height="225" fill="#F1F5F2"/>
+  <pattern id="wb-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#164E52" opacity=".12"/></pattern>
+  <rect width="400" height="225" fill="url(#wb-dots)"/>
+  <ellipse cx="200" cy="190" rx="160" ry="8" fill="#172424" opacity=".08"/>
+  <!-- pegboard -->
+  <rect x="70" y="22" width="260" height="96" rx="8" fill="#E3EBE6" stroke="#164E52" stroke-width="2.5"/>
+  <g fill="#164E52" opacity=".25">
+    <circle cx="88" cy="38" r="1.8"/><circle cx="108" cy="38" r="1.8"/><circle cx="128" cy="38" r="1.8"/><circle cx="148" cy="38" r="1.8"/><circle cx="168" cy="38" r="1.8"/><circle cx="188" cy="38" r="1.8"/><circle cx="208" cy="38" r="1.8"/><circle cx="228" cy="38" r="1.8"/><circle cx="248" cy="38" r="1.8"/><circle cx="268" cy="38" r="1.8"/><circle cx="288" cy="38" r="1.8"/><circle cx="308" cy="38" r="1.8"/>
+    <circle cx="88" cy="58" r="1.8"/><circle cx="108" cy="58" r="1.8"/><circle cx="288" cy="58" r="1.8"/><circle cx="308" cy="58" r="1.8"/>
+    <circle cx="88" cy="78" r="1.8"/><circle cx="308" cy="78" r="1.8"/>
+    <circle cx="88" cy="98" r="1.8"/><circle cx="108" cy="98" r="1.8"/><circle cx="288" cy="98" r="1.8"/><circle cx="308" cy="98" r="1.8"/>
+  </g>
+  <!-- hanging screwdriver -->
+  <rect x="104" y="44" width="7" height="26" rx="3" fill="#C85D3B" stroke="#172424" stroke-width="2"/>
+  <rect x="106" y="70" width="3" height="30" fill="#9AA7A6" stroke="#172424" stroke-width="1.5"/>
+  <!-- hanging spanner -->
+  <path d="M140 46a8 8 0 1 0 6 13l0 38" fill="none" stroke="#172424" stroke-width="5" stroke-linecap="round"/>
+  <path d="M140 46a8 8 0 1 0 6 13" fill="none" stroke="#E3EBE6" stroke-width="2"/>
+  <!-- hanging pliers -->
+  <path d="M262 46l8 30M278 46l-8 30M262 76l-4 22M278 76l4 22" stroke="#172424" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="270" cy="74" r="3" fill="#C85D3B"/>
+  <!-- bench top -->
+  <rect x="40" y="150" width="320" height="16" rx="3" fill="#C9A27A" stroke="#172424" stroke-width="2.5"/>
+  <path d="M62 166v26M338 166v26" stroke="#172424" stroke-width="7" stroke-linecap="round"/>
+  <path d="M70 178h260" stroke="#172424" stroke-width="4"/>
+  <!-- lamp -->
+  <path d="M92 150v-30l26-22" fill="none" stroke="#164E52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 92h28l-6 14h-28z" fill="#164E52" stroke="#172424" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M112 108l-8 30h36l-10-30" fill="#E9B949" opacity=".25"/>
+  <rect x="80" y="146" width="26" height="5" rx="2" fill="#164E52"/>
+  <!-- radio being repaired -->
+  <rect x="160" y="104" width="96" height="46" rx="8" fill="#C85D3B" stroke="#172424" stroke-width="2.5"/>
+  <rect x="170" y="112" width="44" height="30" rx="3" fill="#F1F5F2" stroke="#172424" stroke-width="2"/>
+  <path d="M176 120h32M176 127h32M176 134h32" stroke="#172424" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="236" cy="120" r="7" fill="#F1F5F2" stroke="#172424" stroke-width="2"/>
+  <circle cx="236" cy="138" r="4" fill="#164E52"/>
+  <path d="M196 104c-4-12 8-18 16-10" fill="none" stroke="#172424" stroke-width="2.5"/>
+  <!-- solder spool and mug -->
+  <rect x="276" y="130" width="22" height="20" rx="3" fill="#9AA7A6" stroke="#172424" stroke-width="2"/>
+  <circle cx="287" cy="140" r="4" fill="#F1F5F2" stroke="#172424" stroke-width="1.5"/>
+  <path d="M312 128h22v16a6 6 0 0 1-6 6h-10a6 6 0 0 1-6-6z" fill="#FFFFFF" stroke="#172424" stroke-width="2"/>
+  <path d="M334 132h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#172424" stroke-width="2"/>
+</svg>

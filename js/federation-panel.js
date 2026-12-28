@@ -118,8 +118,10 @@ async function runCafeFlow() {
     const today = state.value?.today?.date || state.value?.today;
     const args = { job: diagnosis.libraryJob };
     if (today) {
-      args.checkIn = addDays(today, 7);
-      args.checkOut = addDays(today, 9);
+      // Demo window: 12 to 14 days ahead. The library's sample loans are dated from today,
+      // and the Wet Tile Saw is always free in this window, so the live demo shows it available.
+      args.checkIn = addDays(today, 12);
+      args.checkOut = addDays(today, 14);
       args.guests = Number($("fed-users")?.value || 2);
     }
     const match = await callSharedAction(library, "match_job_to_tools", args, trace);
