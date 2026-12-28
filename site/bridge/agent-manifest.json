@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "copper_lane_repair_cafe"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

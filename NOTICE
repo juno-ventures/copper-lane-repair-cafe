@@ -1,0 +1,9 @@
+Copper Lane Repair Cafe: Open Agentic Web Challenge entry
+Copyright 2026 Juno Ventures (GitHub: juno-ventures)
+
+This product includes software from the Open Agentic Web project
+(https://github.com/cognizant-ai-labs/agentic-web), licensed under the Apache License 2.0:
+- vendor/: the challenge's agentify-website skill, conformance checker and docs (unmodified copy).
+- site/runtime/: the reference browser runtime bundled with the agentified site (see site/runtime/LICENSE.txt and site/runtime/README.md).
+The site began from that project's agentified guesthouse example and was re-themed and extended
+as a community tool library, including the job-to-tool matcher (site/js/job-matcher.js).
