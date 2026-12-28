@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Copper Lane Repair Cafe is a volunteer repair cafe. Bring a broken household item, get a diagnosis, and see which tool Copper Lane Tool Library has free for the repair.">
+    <title>Copper Lane Repair Cafe · Copper Lane</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+    <script type="module" src="js/job-matcher-panel.js"></script>
+  <script type="module" src="js/federation-panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Copper Lane <span>Repair Cafe</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#federation">Fix it</a>
+        <a href="#tools">Benches</a>
+        <a href="#availability">Book</a>
+        <a href="#manage">Manage loan</a>
+        <a href="policies.html">Policies</a>
+        <a href="#assistant">Ask us</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">12 Copper Lane · volunteer repair cafe</p>
+        <h1 id="welcome">Bring the broken thing. Leave with a plan to fix it.</h1>
+        <p id="about">Copper Lane Repair Cafe is a volunteer repair cafe next to the tool library.
+          Bring a broken household item or a DIY repair, and our volunteers help you diagnose it and fix it at a repair bench.
+          When the repair needs a tool you do not own, this page asks
+          <a id="library-peer-link" href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a>
+          which tool fits and whether it is free.</p>
+        <p id="demo-note" class="note">Demo site: loans are simulated and kept in this page until you refresh it.
+          Nothing is reserved or charged.</p>
+      </section>
+
+
+      <section id="federation" aria-labelledby="federation-heading">
+        <h2 id="federation-heading">What does my broken item need?</h2>
+        <p id="federation-note">Describe the broken item or the repair, for example "my patio tiles are cracked".
+          The repair cafe diagnoses it here, then calls
+          <a href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a>'s live action bridge
+          over HTTPS to ask which tool suits the job and whether it is free next week.
+          This works without an AI key. Every request and response is shown in the live trace.</p>
+        <form id="fed-form" novalidate>
+          <div class="field-row">
+            <div class="field fed-grow">
+              <label for="fed-item">The broken item or repair</label>
+              <input id="fed-item" type="text" maxlength="300" placeholder="my patio tiles are cracked" required>
+            </div>
+            <div class="field">
+              <label for="fed-users">Users</label>
+              <select id="fed-users">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+            <button type="submit" id="fed-run">Try live cross-site federation</button>
+          </div>
+        </form>
+        <p class="fed-examples">Examples:
+          <button type="button" class="fed-chip" data-fed-example="my patio tiles are cracked">cracked patio tiles</button>
+          <button type="button" class="fed-chip" data-fed-example="the driveway is covered in moss">mossy driveway</button>
+          <button type="button" class="fed-chip" data-fed-example="the gutters are blocked">blocked gutters</button>
+          <button type="button" class="fed-chip" data-fed-example="the floorboards are scratched">scratched floorboards</button>
+        </p>
+        <p id="fed-status" role="status" aria-live="polite"></p>
+        <div class="fed-layout">
+          <div>
+            <div id="fed-diagnosis" class="fed-diagnosis"></div>
+            <div id="fed-answer" class="fed-answer" aria-live="polite"></div>
+          </div>
+          <div>
+            <h3 class="fed-trace-heading">Live trace: repair cafe to tool library</h3>
+            <ol id="fed-trace" class="fed-trace"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Repair benches and rates</h2>
+        <p id="tools-note">Each bench is a work station with a volunteer and the tools for that kind of repair.
+          Book a bench slot for the days you plan to come. Friday and Saturdays cost a little more.</p>
+        <div id="tool-list" class="tool-list"></div>
+        <noscript><p>Please turn on JavaScript to see our tools and book, or call us on 555-0147.</p></noscript>
+      </section>
+
+      <section id="job-matcher" aria-labelledby="job-heading">
+        <h2 id="job-heading">Which tool for my job?</h2>
+        <p id="job-note">Describe the job in your own words, for example "lay patio tiles" or "clean the gutters".
+          Add dates to see whether the right tool is free. This works without an AI key.</p>
+        <form id="job-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="job-text">The job</label>
+              <input id="job-text" type="text" maxlength="300" placeholder="lay patio tiles" required>
+            </div>
+            <div class="field">
+              <label for="job-checkIn">Pick-up (optional)</label>
+              <input id="job-checkIn" type="date">
+            </div>
+            <div class="field">
+              <label for="job-checkOut">Return (optional)</label>
+              <input id="job-checkOut" type="date">
+            </div>
+            <div class="field">
+              <label for="job-users">Users</label>
+              <select id="job-users">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+            <button type="submit">Find the tool</button>
+          </div>
+        </form>
+        <ul id="job-results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <div class="loan-layout">
+        <section id="availability" aria-labelledby="availability-heading">
+          <h2 id="availability-heading">Check availability</h2>
+          <form id="search-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="search-checkIn">Pick-up</label>
+                <input id="search-checkIn" type="date" required>
+              </div>
+              <div class="field">
+                <label for="search-checkOut">Return</label>
+                <input id="search-checkOut" type="date" required>
+              </div>
+              <div class="field">
+                <label for="search-users">Users</label>
+                <select id="search-users">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                </select>
+              </div>
+            </div>
+            <p class="note">Loans that include a Saturday are at least 2 days.</p>
+            <button type="submit">Search tools</button>
+          </form>
+          <ul id="search-results" class="results"></ul>
+        </section>
+
+        <section id="loan" class="panel" aria-labelledby="loan-heading">
+          <h2 id="loan-heading">Book your loan</h2>
+          <form id="loan-form" novalidate>
+            <fieldset id="loan-fields">
+              <legend>Your loan</legend>
+              <label for="book-roomId">Tool</label>
+              <select id="book-roomId" required>
+                <option value="">Choose a tool</option>
+              </select>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-checkIn">Pick-up</label>
+                  <input id="book-checkIn" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="book-checkOut">Return</label>
+                  <input id="book-checkOut" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="book-users">Users</label>
+                  <select id="book-users">
+                    <option>1</option>
+                    <option selected>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset id="book-extras" class="extras" tabindex="-1">
+                <legend>Extras</legend>
+              </fieldset>
+            </fieldset>
+            <div id="quote" class="quote"></div>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-firstName">First name</label>
+                  <input id="book-firstName" autocomplete="given-name" maxlength="60" required>
+                </div>
+                <div class="field">
+                  <label for="book-lastName">Last name</label>
+                  <input id="book-lastName" autocomplete="family-name" maxlength="60" required>
+                </div>
+              </div>
+              <label for="book-email">Email</label>
+              <input id="book-email" type="email" autocomplete="email" maxlength="120" required>
+              <label for="book-phone">Phone (optional)</label>
+              <input id="book-phone" type="tel" autocomplete="tel" maxlength="20">
+              <label for="book-arrival">Pick-up time</label>
+              <select id="book-arrival" required>
+                <option value="">Choose a time</option>
+              </select>
+              <label for="book-requests">Special requests (optional)</label>
+              <textarea id="book-requests" rows="3" maxlength="500"
+                placeholder="Need the safety kit, or a first-time briefing..."></textarea>
+            </fieldset>
+            <p id="payment-note" class="note">Nothing to pay now. You pay at the library counter when you arrive, by card or cash.
+              We don't take payment online.</p>
+            <button type="submit">Confirm loan</button>
+          </form>
+          <div id="confirmation" class="confirmation" tabindex="-1" hidden></div>
+        </section>
+      </div>
+
+      <section id="manage" aria-labelledby="manage-heading">
+        <h2 id="manage-heading">Manage my loan</h2>
+        <p>Enter your confirmation code and the last name on the loan to see your loan or cancel it.</p>
+        <form id="manage-form" class="field-row" novalidate>
+          <div class="field">
+            <label for="manage-code">Confirmation code</label>
+            <input id="manage-code" autocomplete="off" maxlength="12" placeholder="TW-XXXX" required>
+          </div>
+          <div class="field">
+            <label for="manage-lastName">Last name</label>
+            <input id="manage-lastName" autocomplete="family-name" maxlength="60" required>
+          </div>
+          <div class="field">
+            <button type="submit">Find loan</button>
+          </div>
+        </form>
+        <div id="manage-result" class="manage-result" tabindex="-1"></div>
+        <p id="changes-note" class="note">Loans can't be changed online. To change your dates or tool, cancel and book again,
+          or call us on 555-0147. Please read the <a href="policies.html#cancellation">cancellation policy</a> first.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Copper Lane Repair Cafe</h2>
+        <p>Our assistant can check free tools and prices, answer questions about the tools and library policies,
+          and book or cancel a loan for you.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message loans, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="around" aria-labelledby="around-heading">
+        <h2 id="around-heading">Around Copper Lane</h2>
+        <p id="tours-note">Need a tool for the repair? Our neighbors at
+          <a id="library-around-link" href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a> (555-0147)
+          lend tile saws, pressure washers, ladders and floor sanders by the day.</p>
+        <p id="food-note">For timber, fixings and other materials, we recommend our neighbors at
+          Copper Lane Timber Yard (555-0188) on Ropewalk, who cut timber
+          to size for pickup or delivery. We don't sell materials, so order from them directly by phone.</p>
+        <p id="travel-note">Getting here: we are next to the tool library. The number 12 bus stops outside every half hour,
+          and there's a bike rack by the door.</p>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p id="contact">Copper Lane Repair Cafe · 12 Copper Lane, Copper Lane · 555-0162 ·
+        <a href="mailto:hello@example.com">hello@example.com</a></p>
+      <p id="phone-hours"><a href="policies.html">Library policies</a> · Phone lines open 8 am to 9 pm</p>
+      <p><a href="https://juno-ventures.github.io/copper-lane-agentic-web/inspector.html">Agentic Bridge Inspector</a> · <a href="https://juno-ventures.github.io/copper-lane-agentic-web/">Copper Lane Tool Library</a></p>
+    </footer>
+  </body>
+</html>
